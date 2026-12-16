@@ -1,0 +1,103 @@
+{
+  "entities": {
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Public course catalog, batch schedules, student testimonials, FAQs, Cumilla classroom location, and notice configuration managed by verified admins.",
+      "type": "object",
+      "properties": {
+        "noticeText": {
+          "type": "string",
+          "description": "Top notice banner text shown above courses",
+          "maxLength": 300
+        },
+        "courses": {
+          "type": "array",
+          "description": "List of course tracks with fees, remaining seats, start dates, outcomes, and sample notes"
+        },
+        "schedules": {
+          "type": "object",
+          "description": "Weekly batch schedules keyed by foundation, academic, and ielts"
+        },
+        "testimonials": {
+          "type": "array",
+          "description": "Student results and testimonials"
+        },
+        "faqs": {
+          "type": "array",
+          "description": "Frequently asked questions and answers"
+        },
+        "centerLocation": {
+          "type": "object",
+          "description": "Cumilla classroom address, landmark note, visiting hours, and Google Maps URL"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest admin update"
+        },
+        "updatedByUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the admin who last saved changes",
+          "maxLength": 128
+        },
+        "updatedByEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified email of the admin who last saved changes",
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "noticeText",
+        "courses",
+        "schedules",
+        "testimonials",
+        "faqs",
+        "centerLocation",
+        "updatedAt",
+        "updatedByUid",
+        "updatedByEmail"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Explicit admin access record granted by a bootstrapped admin.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Admin Firebase Auth UID",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified admin Google email",
+          "maxLength": 200
+        },
+        "grantedByUid": {
+          "type": "string",
+          "description": "Bootstrapped admin UID granting access",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted"
+        }
+      },
+      "required": ["uid", "email", "grantedByUid", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/siteConfig/{configId}": {
+      "schema": {"$ref": "#/entities/SiteConfig"},
+      "description": "Publicly readable course configuration document (`main`) editable only by verified admins."
+    },
+    "/admins/{adminUid}": {
+      "schema": {"$ref": "#/entities/AdminUser"},
+      "description": "Admin access registry readable only by admins or the matching admin user, writable only by bootstrapped admins."
+    }
+  }
+}
