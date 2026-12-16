@@ -464,16 +464,16 @@ export default function App() {
           cursorY={cursorPos.y}
         />
 
-        <div className="absolute top-[14%] left-0 right-0 flex flex-col items-center text-center px-5 pointer-events-none z-50">
+        <div className="absolute top-[30%] sm:top-[14%] left-0 right-0 flex flex-col items-center text-center px-5 pointer-events-none z-50">
           <h1 className="text-white leading-[0.95]">
             <span
-              className="block font-playfair italic font-normal text-5xl sm:text-7xl md:text-8xl hero-anim hero-reveal"
+              className="block font-playfair italic font-normal text-[2.65rem] min-[400px]:text-5xl sm:text-7xl md:text-8xl hero-anim hero-reveal"
               style={{letterSpacing: '-0.05em', animationDelay: '0.25s'}}
             >
               Master English
             </span>
             <span
-              className="block font-normal text-5xl sm:text-7xl md:text-8xl -mt-1 hero-anim hero-reveal"
+              className="block font-normal text-[2.65rem] min-[400px]:text-5xl sm:text-7xl md:text-8xl -mt-1 hero-anim hero-reveal"
               style={{letterSpacing: '-0.08em', animationDelay: '0.42s'}}
             >
               with Alauddin Sir
@@ -492,10 +492,10 @@ export default function App() {
           </div>
 
           <div
-            className="w-full sm:max-w-[270px] flex flex-col items-start gap-4 sm:gap-5 hero-anim hero-fade"
+            className="w-full max-w-xs mx-auto sm:mx-0 sm:max-w-[270px] flex flex-col items-center text-center sm:items-start sm:text-left gap-4 sm:gap-5 hero-anim hero-fade"
             style={{animationDelay: '0.85s'}}
           >
-            <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
+            <p className="text-xs sm:text-sm text-white/85 sm:text-white/80 leading-relaxed">
               কুমিল্লায় Spoken English, HSC ও বিশ্ববিদ্যালয় ভর্তি এবং IELTS-এর ছোট ব্যাচে ভর্তি চলছে। হোয়াটসঅ্যাপ:{' '}
               <span className="whitespace-nowrap">{WHATSAPP_NUMBER_DISPLAY}</span>।
             </p>
