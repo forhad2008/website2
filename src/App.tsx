@@ -14,14 +14,13 @@ import {
   MapPin,
   Menu,
   MessageCircle,
-  Moon,
-  Sun,
   X,
 } from 'lucide-react';
 import {RevealLayer} from './components/RevealLayer';
 import {LevelQuizSection} from './components/LevelQuizSection';
 import {SampleNotesModal} from './components/SampleNotesModal';
 import {AdminPanelModal} from './components/AdminPanelModal';
+import {ThemeToggleSwitch} from './components/ThemeToggleSwitch';
 import {
   buildWhatsAppUrl,
   type CourseTrack,
@@ -524,51 +523,7 @@ export default function App() {
               <p className="text-sm text-[#c85212] dark:text-[#e8702a] font-medium tabular-nums">
                 01. কোর্সসমূহ
               </p>
-              <button
-                type="button"
-                role="switch"
-                aria-checked={!isDark}
-                onClick={toggleTheme}
-                aria-label={
-                  isDark
-                    ? 'Dark Mode চালু আছে, Light Mode চালু করতে ক্লিক করুন'
-                    : 'Light Mode চালু আছে, Dark Mode চালু করতে ক্লিক করুন'
-                }
-                className={`group inline-flex items-center gap-2.5 sm:gap-3 px-3.5 py-2 rounded-full border text-xs sm:text-[13px] font-medium tracking-tight transition-all duration-300 whitespace-nowrap shrink-0 cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 ${
-                  isDark
-                    ? 'bg-[#11131a] border-white/15 text-white hover:border-white/30 shadow-[0_6px_24px_rgba(0,0,0,0.45)] focus-visible:outline-white'
-                    : 'bg-gradient-to-r from-white via-[#f7faff] to-[#edf4ff] border-blue-500/35 text-neutral-900 hover:border-blue-500/60 shadow-[0_6px_24px_rgba(37,99,235,0.18)] focus-visible:outline-blue-600'
-                }`}
-              >
-                {isDark ? (
-                  <Moon className="w-4 h-4 fill-white text-white shrink-0" aria-hidden="true" />
-                ) : (
-                  <Sun className="w-4 h-4 text-[#2563eb] shrink-0" aria-hidden="true" />
-                )}
-                <span
-                  className="w-px h-3.5 bg-black/15 dark:bg-white/15 shrink-0"
-                  aria-hidden="true"
-                />
-                <span>{isDark ? 'Dark Mode' : 'Light Mode'}</span>
-                <span
-                  className="w-px h-3.5 bg-black/15 dark:bg-white/15 shrink-0"
-                  aria-hidden="true"
-                />
-                <span
-                  className={`relative inline-flex items-center w-10 h-[22px] rounded-full p-0.5 transition-all duration-300 shrink-0 ${
-                    isDark
-                      ? 'bg-[#252836] border border-white/10'
-                      : 'bg-gradient-to-r from-[#2563eb] to-[#3b82f6] shadow-[0_0_12px_rgba(59,130,246,0.5)]'
-                  }`}
-                  aria-hidden="true"
-                >
-                  <span
-                    className={`block w-[18px] h-[18px] rounded-full bg-white shadow-sm transition-transform duration-300 ease-out ${
-                      isDark ? 'translate-x-0' : 'translate-x-[18px]'
-                    }`}
-                  />
-                </span>
-              </button>
+              <ThemeToggleSwitch isDark={isDark} onToggle={toggleTheme} />
             </div>
 
             {siteContent.noticeText && (
