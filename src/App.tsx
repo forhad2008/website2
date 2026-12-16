@@ -464,48 +464,52 @@ export default function App() {
           cursorY={cursorPos.y}
         />
 
-        <div className="absolute top-[30%] sm:top-[14%] left-0 right-0 flex flex-col items-center text-center px-5 pointer-events-none z-50">
-          <h1 className="text-white leading-[0.95]">
-            <span
-              className="block font-playfair italic font-normal text-[2.65rem] min-[400px]:text-5xl sm:text-7xl md:text-8xl hero-anim hero-reveal"
-              style={{letterSpacing: '-0.05em', animationDelay: '0.25s'}}
-            >
-              Master English
-            </span>
-            <span
-              className="block font-normal text-[2.65rem] min-[400px]:text-5xl sm:text-7xl md:text-8xl -mt-1 hero-anim hero-reveal"
-              style={{letterSpacing: '-0.08em', animationDelay: '0.42s'}}
-            >
-              with Alauddin Sir
-            </span>
-          </h1>
-        </div>
+        <div className="relative z-50 h-full w-full flex flex-col items-center justify-center px-5 pt-12 pb-16 sm:block sm:p-0">
+          <div className="w-full max-w-md sm:max-w-none flex flex-col items-center text-center py-6 px-3 rounded-3xl bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.45)_0%,transparent_75%)] sm:bg-none sm:p-0 sm:rounded-none">
+            <div className="sm:absolute sm:top-[14%] sm:left-0 sm:right-0 flex flex-col items-center text-center sm:px-5 pointer-events-none mb-5 sm:mb-0">
+              <h1 className="text-white leading-[0.95] drop-shadow-[0_2px_14px_rgba(0,0,0,0.75)] sm:drop-shadow-none">
+                <span
+                  className="block font-playfair italic font-normal text-[2.65rem] min-[400px]:text-5xl sm:text-7xl md:text-8xl hero-anim hero-reveal"
+                  style={{letterSpacing: '-0.05em', animationDelay: '0.25s'}}
+                >
+                  Master English
+                </span>
+                <span
+                  className="block font-normal text-[2.65rem] min-[400px]:text-5xl sm:text-7xl md:text-8xl -mt-1 hero-anim hero-reveal"
+                  style={{letterSpacing: '-0.08em', animationDelay: '0.42s'}}
+                >
+                  with Alauddin Sir
+                </span>
+              </h1>
+            </div>
 
-        <div className="absolute bottom-36 sm:bottom-24 left-5 right-5 sm:left-10 sm:right-10 md:left-14 md:right-14 flex flex-col sm:flex-row sm:items-start justify-between gap-6 z-50">
-          <div
-            className="hidden sm:block max-w-[270px] hero-anim hero-fade"
-            style={{animationDelay: '0.7s'}}
-          >
-            <p className="text-sm text-white/80 leading-relaxed">
-              সঠিক গ্রামার, সাবলীল স্পোকেন এবং একাডেমিক রাইটিংয়ের পরিপূর্ণ গাইডলাইন—সরাসরি আলাউদ্দিন স্যারের তত্ত্বাবধানে, কুমিল্লা, বাংলাদেশ।
-            </p>
-          </div>
+            <div className="w-full sm:w-auto sm:absolute sm:bottom-24 sm:left-10 sm:right-10 md:left-14 md:right-14 flex flex-col sm:flex-row sm:items-start justify-between gap-6">
+              <div
+                className="hidden sm:block max-w-[270px] text-left hero-anim hero-fade"
+                style={{animationDelay: '0.7s'}}
+              >
+                <p className="text-sm text-white/80 leading-relaxed">
+                  সঠিক গ্রামার, সাবলীল স্পোকেন এবং একাডেমিক রাইটিংয়ের পরিপূর্ণ গাইডলাইন—সরাসরি আলাউদ্দিন স্যারের তত্ত্বাবধানে, কুমিল্লা, বাংলাদেশ।
+                </p>
+              </div>
 
-          <div
-            className="w-full max-w-xs mx-auto sm:mx-0 sm:max-w-[270px] flex flex-col items-center text-center sm:items-start sm:text-left gap-4 sm:gap-5 hero-anim hero-fade"
-            style={{animationDelay: '0.85s'}}
-          >
-            <p className="text-xs sm:text-sm text-white/85 sm:text-white/80 leading-relaxed">
-              কুমিল্লায় Spoken English, HSC ও বিশ্ববিদ্যালয় ভর্তি এবং IELTS-এর ছোট ব্যাচে ভর্তি চলছে। হোয়াটসঅ্যাপ:{' '}
-              <span className="whitespace-nowrap">{WHATSAPP_NUMBER_DISPLAY}</span>।
-            </p>
-            <button
-              type="button"
-              onClick={() => scrollToSection('#courses', 'কোর্স')}
-              className="bg-[#e8702a] hover:bg-[#d2611f] text-white text-sm font-medium px-7 py-3 rounded-full transition-all hover:scale-[1.03] active:scale-95 hover:shadow-lg hover:shadow-[#e8702a]/30 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              কোর্স দেখুন
-            </button>
+              <div
+                className="w-full max-w-xs mx-auto sm:mx-0 sm:max-w-[270px] flex flex-col items-center text-center sm:items-start sm:text-left gap-5 hero-anim hero-fade"
+                style={{animationDelay: '0.85s'}}
+              >
+                <p className="text-[13px] sm:text-sm text-white/90 sm:text-white/80 leading-relaxed drop-shadow-[0_1px_10px_rgba(0,0,0,0.85)] sm:drop-shadow-none">
+                  কুমিল্লায় Spoken English, HSC ও বিশ্ববিদ্যালয় ভর্তি এবং IELTS-এর ছোট ব্যাচে ভর্তি চলছে। হোয়াটসঅ্যাপ:{' '}
+                  <span className="whitespace-nowrap">{WHATSAPP_NUMBER_DISPLAY}</span>।
+                </p>
+                <button
+                  type="button"
+                  onClick={() => scrollToSection('#courses', 'কোর্স')}
+                  className="bg-[#e8702a] hover:bg-[#d2611f] text-white text-sm font-medium px-8 py-3 rounded-full shadow-lg shadow-black/35 sm:shadow-none transition-all hover:scale-[1.03] active:scale-95 hover:shadow-lg hover:shadow-[#e8702a]/30 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  কোর্স দেখুন
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>
