@@ -18,18 +18,18 @@ export function ThemeToggleSwitch({isDark, onToggle}: ThemeToggleSwitchProps) {
           : 'Light Mode চালু আছে, Dark Mode চালু করতে ক্লিক করুন'
       }
       title={isDark ? 'Light Mode চালু করুন' : 'Dark Mode চালু করুন'}
-      className={`group relative inline-flex items-center p-[5px] rounded-full shrink-0 cursor-pointer select-none transition-all duration-500 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 ${
+      className={`group relative inline-flex items-center p-[4px] rounded-full shrink-0 cursor-pointer select-none transition-colors duration-300 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 ${
         isDark
-          ? 'bg-[#14171f] border border-white/[0.06] shadow-[-4px_-4px_10px_rgba(255,255,255,0.05),5px_5px_12px_rgba(0,0,0,0.85)] hover:shadow-[-5px_-5px_12px_rgba(255,255,255,0.07),6px_6px_14px_rgba(0,0,0,0.9)] focus-visible:outline-white'
-          : 'bg-[#eef2f7] border border-white/80 shadow-[-5px_-5px_10px_rgba(255,255,255,0.95),5px_5px_12px_rgba(163,177,198,0.45)] hover:shadow-[-6px_-6px_12px_rgba(255,255,255,1),6px_6px_14px_rgba(163,177,198,0.52)] focus-visible:outline-blue-600'
+          ? 'bg-[#14171f] border border-white/10 focus-visible:outline-white'
+          : 'bg-[#eef2f7] border border-black/10 focus-visible:outline-blue-600'
       }`}
     >
-      {/* Recessed Neumorphic Inner Track */}
+      {/* Recessed Inner Track */}
       <span
-        className={`relative inline-flex items-center w-[84px] h-[36px] sm:w-[92px] sm:h-[40px] rounded-full overflow-hidden transition-all duration-500 ${
+        className={`relative inline-flex items-center w-[84px] h-[36px] sm:w-[92px] sm:h-[40px] rounded-full overflow-hidden transition-colors duration-500 ${
           isDark
-            ? 'bg-[#1a202c] shadow-[inset_3px_4px_8px_rgba(0,0,0,0.82),inset_-2px_-2px_5px_rgba(255,255,255,0.08)]'
-            : 'bg-[#3ca4f4] shadow-[inset_3px_4px_7px_rgba(15,64,116,0.36),inset_-2px_-3px_6px_rgba(255,255,255,0.4)]'
+            ? 'bg-[#1a202c] shadow-[inset_0_3px_6px_rgba(0,0,0,0.65)]'
+            : 'bg-[#3ca4f4] shadow-[inset_0_3px_6px_rgba(12,64,120,0.28)]'
         }`}
       >
         {/* Day Sky Backdrop: concentric halos + layered clouds */}
@@ -68,9 +68,9 @@ export function ThemeToggleSwitch({isDark, onToggle}: ThemeToggleSwitchProps) {
             isDark ? 'opacity-100' : 'opacity-0'
           }`}
         >
-          <span className="absolute -right-4 -top-6 w-20 h-20 rounded-full bg-white/[0.08]" />
-          <span className="absolute -right-2 -top-7 w-28 h-28 rounded-full bg-white/[0.06]" />
-          <span className="absolute right-0 -top-8 w-36 h-36 rounded-full bg-white/[0.04]" />
+          <span className="absolute -right-4 -top-6 w-20 h-20 rounded-full bg-white/[0.06]" />
+          <span className="absolute -right-2 -top-7 w-28 h-28 rounded-full bg-white/[0.04]" />
+          <span className="absolute right-0 -top-8 w-36 h-36 rounded-full bg-white/[0.03]" />
 
           <svg
             viewBox="0 0 96 44"
@@ -101,29 +101,29 @@ export function ThemeToggleSwitch({isDark, onToggle}: ThemeToggleSwitchProps) {
           </svg>
         </span>
 
-        {/* Sliding Neumorphic Sun / Cratered Moon Orb */}
+        {/* Sliding Sun / Cratered Moon Orb */}
         <span
           aria-hidden="true"
           className={`relative z-10 ml-[4px] w-[28px] h-[28px] sm:w-[32px] sm:h-[32px] rounded-full transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] ${
             isDark ? 'translate-x-[48px] sm:translate-x-[52px]' : 'translate-x-0'
           }`}
         >
-          {/* Golden Neumorphic Sun */}
+          {/* Golden Sun */}
           <span
-            className={`absolute inset-0 rounded-full bg-gradient-to-br from-[#ffe259] via-[#ffd026] to-[#f4a809] shadow-[3px_3px_7px_rgba(12,48,96,0.34),-2px_-2px_5px_rgba(255,255,255,0.45),inset_2px_2px_4px_rgba(255,255,255,0.68),inset_-2px_-2px_4px_rgba(194,109,0,0.3)] transition-opacity duration-300 ${
+            className={`absolute inset-0 rounded-full bg-gradient-to-br from-[#ffe259] via-[#ffd026] to-[#f4a809] shadow-[0_2px_5px_rgba(12,48,96,0.3)] transition-opacity duration-300 ${
               isDark ? 'opacity-0' : 'opacity-100'
             }`}
           />
 
-          {/* Cratered Silver Neumorphic Moon */}
+          {/* Cratered Silver Moon */}
           <span
-            className={`absolute inset-0 rounded-full bg-gradient-to-br from-[#f1f5f9] via-[#dce3ec] to-[#bcc6d4] shadow-[3px_3px_8px_rgba(0,0,0,0.6),-2px_-2px_5px_rgba(255,255,255,0.16),inset_2px_2px_4px_rgba(255,255,255,0.85),inset_-2px_-2px_4px_rgba(71,85,105,0.3)] transition-opacity duration-300 ${
+            className={`absolute inset-0 rounded-full bg-gradient-to-br from-[#f1f5f9] via-[#dce3ec] to-[#bcc6d4] shadow-[0_2px_6px_rgba(0,0,0,0.45)] transition-opacity duration-300 ${
               isDark ? 'opacity-100' : 'opacity-0'
             }`}
           >
-            <span className="absolute left-[5px] top-[9px] sm:left-[6px] sm:top-[11px] w-[8px] h-[8px] sm:w-[9px] sm:h-[9px] rounded-full bg-[#9aa5b5]/70 shadow-[inset_1px_1px_2px_rgba(15,23,42,0.4),inset_-1px_-1px_1px_rgba(255,255,255,0.35)]" />
-            <span className="absolute right-[7px] top-[4px] sm:right-[8px] sm:top-[5px] w-[5px] h-[5px] rounded-full bg-[#9aa5b5]/65 shadow-[inset_1px_1px_1px_rgba(15,23,42,0.35)]" />
-            <span className="absolute right-[5px] bottom-[5px] sm:right-[6px] sm:bottom-[6px] w-[6px] h-[6px] sm:w-[7px] sm:h-[7px] rounded-full bg-[#9aa5b5]/70 shadow-[inset_1px_1px_2px_rgba(15,23,42,0.4),inset_-1px_-1px_1px_rgba(255,255,255,0.35)]" />
+            <span className="absolute left-[5px] top-[9px] sm:left-[6px] sm:top-[11px] w-[8px] h-[8px] sm:w-[9px] sm:h-[9px] rounded-full bg-[#9aa5b5]/70 shadow-[inset_1px_1px_2px_rgba(15,23,42,0.35)]" />
+            <span className="absolute right-[7px] top-[4px] sm:right-[8px] sm:top-[5px] w-[5px] h-[5px] rounded-full bg-[#9aa5b5]/65 shadow-[inset_1px_1px_1px_rgba(15,23,42,0.3)]" />
+            <span className="absolute right-[5px] bottom-[5px] sm:right-[6px] sm:bottom-[6px] w-[6px] h-[6px] sm:w-[7px] sm:h-[7px] rounded-full bg-[#9aa5b5]/70 shadow-[inset_1px_1px_2px_rgba(15,23,42,0.35)]" />
           </span>
         </span>
       </span>
