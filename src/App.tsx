@@ -1,5 +1,4 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
-import type {User} from 'firebase/auth';
 import {
   ArrowRight,
   BookOpen,
@@ -10,7 +9,6 @@ import {
   Copy,
   ExternalLink,
   FileText,
-  Lock,
   MapPin,
   Menu,
   MessageCircle,
@@ -19,26 +17,17 @@ import {
 import {RevealLayer} from './components/RevealLayer';
 import {LevelQuizSection} from './components/LevelQuizSection';
 import {SampleNotesModal} from './components/SampleNotesModal';
-import {AdminPanelModal} from './components/AdminPanelModal';
 import {ThemeToggleSwitch} from './components/ThemeToggleSwitch';
 import heroRevealImage from './assets/hero-reveal.png';
 import {
   buildWhatsAppUrl,
   type CourseTrack,
-  loadSiteContent,
+  DEFAULT_SITE_CONTENT,
   METHOD_PILLARS,
-  saveSiteContent,
   type ScheduleKey,
-  type SiteContent,
   THEME_STORAGE_KEY,
   WHATSAPP_NUMBER_DISPLAY,
 } from './data/courseData';
-import {
-  saveSiteContentToCloud,
-  subscribeToAuth,
-  subscribeToSiteContent,
-  verifyAdminAccess,
-} from './firebase';
 
 const BG_IMAGE_1 =
   'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260609_195923_b0ba8ace-1d1d-4f2c-9a28-1ab84b330680.png&w=1280&q=85';
@@ -70,10 +59,7 @@ export default function App() {
     return 'light';
   });
 
-  const [siteContent, setSiteContent] = useState<SiteContent>(() => loadSiteContent());
-  const [authUser, setAuthUser] = useState<User | null>(null);
-  const [authReady, setAuthReady] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const siteContent = DEFAULT_SITE_CONTENT;
 
   const [cursorPos, setCursorPos] = useState({x: -999, y: -999});
   const [activeNav, setActiveNav] = useState<string>('কোর্স');
@@ -82,7 +68,6 @@ export default function App() {
   const [testimonialFilter, setTestimonialFilter] = useState<TestimonialFilter>('all');
   const [openFaqId, setOpenFaqId] = useState<string>('f1');
   const [activeNotesCourse, setActiveNotesCourse] = useState<CourseTrack | null>(null);
-  const [adminOpen, setAdminOpen] = useState(false);
 
   const [copiedPhone, setCopiedPhone] = useState(false);
   const [copiedAddress, setCopiedAddress] = useState(false);
@@ -90,7 +75,7 @@ export default function App() {
   const [studentName, setStudentName] = useState('');
   const [studentPhone, setStudentPhone] = useState('');
   const [selectedCourse, setSelectedCourse] = useState<string>(
-    () => loadSiteContent().courses[0]?.title || 'Spoken English & Fluency',
+    () => DEFAULT_SITE_CONTENT.courses[0]?.title || 'Spoken English & Fluency',
   );
   const [studyMode, setStudyMode] = useState<'সরাসরি (কুমিল্লা, বাংলাদেশ)' | 'লাইভ অনলাইন'>(
     'সরাসরি (কুমিল্লা, বাংলাদেশ)',
@@ -172,58 +157,9 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
-  useEffect(() => {
-    let active = true;
-    const unsubscribe = subscribeToAuth(async (user) => {
-      if (!active) return;
-      setAuthUser(user);
-      setAuthReady(true);
-      if (!user) {
-        setIsAdmin(false);
-        return;
-      }
-      try {
-        const allowed = await verifyAdminAccess(user);
-        if (active) {
-          setIsAdmin(allowed);
-        }
-      } catch {
-        if (active) {
-          setIsAdmin(false);
-        }
-      }
-    });
-    return () => {
-      active = false;
-      unsubscribe();
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!authReady) return;
-    const unsubscribe = subscribeToSiteContent(
-      (cloudContent) => {
-        if (cloudContent) {
-          setSiteContent(cloudContent);
-          saveSiteContent(cloudContent);
-        }
-      },
-      (error) => {
-        console.error(error);
-      },
-    );
-    return () => unsubscribe();
-  }, [authReady]);
-
   const toggleTheme = () => {
     setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
   };
-
-  const handleSaveSiteContent = useCallback(async (updated: SiteContent) => {
-    await saveSiteContentToCloud(updated);
-    setSiteContent(updated);
-    saveSiteContent(updated);
-  }, []);
 
   const scrollToSection = useCallback((href: string, label?: string) => {
     if (label) {
@@ -248,10 +184,6 @@ export default function App() {
 
   const handleCloseNotes = useCallback(() => {
     setActiveNotesCourse(null);
-  }, []);
-
-  const handleCloseAdmin = useCallback(() => {
-    setAdminOpen(false);
   }, []);
 
   const handleCopyPhone = async () => {
@@ -1319,14 +1251,6 @@ export default function App() {
             >
               হোয়াটসঅ্যাপ: {WHATSAPP_NUMBER_DISPLAY}
             </a>
-            <button
-              type="button"
-              onClick={() => setAdminOpen(true)}
-              className="inline-flex items-center gap-1.5 text-xs text-black/55 hover:text-black dark:text-white/55 dark:hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <Lock className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>অ্যাডমিন প্যানেল</span>
-            </button>
           </div>
         </div>
       </footer>
@@ -1335,16 +1259,6 @@ export default function App() {
         course={activeNotesCourse}
         onClose={handleCloseNotes}
         onEnroll={handleSelectCourseForInquiry}
-      />
-
-      <AdminPanelModal
-        isOpen={adminOpen}
-        onClose={handleCloseAdmin}
-        content={siteContent}
-        onSaveContent={handleSaveSiteContent}
-        user={authUser}
-        isAdmin={isAdmin}
-        authReady={authReady}
       />
     </div>
   );
