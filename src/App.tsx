@@ -543,35 +543,36 @@ export default function App() {
                     </ul>
                   </div>
 
-                  <div className="pt-4 border-t border-black/10 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-4">
-                      <button
-                        type="button"
-                        onClick={() => handleSelectCourseForInquiry(track.title)}
-                        className="inline-flex items-center gap-2 text-sm font-medium text-black hover:text-[#c85212] dark:text-white dark:hover:text-[#e8702a] transition-colors cursor-pointer whitespace-nowrap shrink-0"
-                      >
-                        <span>এই ব্যাচে আবেদন করুন</span>
-                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                      </button>
+                  <div className="pt-5 border-t border-black/10 dark:border-white/10 space-y-2.5">
+                    <button
+                      type="button"
+                      onClick={() => handleSelectCourseForInquiry(track.title)}
+                      className="w-full inline-flex items-center justify-center gap-2 bg-[#e8702a] hover:bg-[#d2611f] text-white text-sm font-medium px-6 py-3 rounded-full transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <span>এই ব্যাচে আবেদন করুন</span>
+                      <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    </button>
+                    <div className="flex flex-wrap gap-2.5">
                       <button
                         type="button"
                         onClick={() => setActiveNotesCourse(track)}
-                        className="inline-flex items-center gap-1.5 text-xs font-medium text-black/70 hover:text-black dark:text-white/75 dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                        className="flex-1 min-w-fit inline-flex items-center justify-center gap-2 border border-black/20 hover:bg-black/5 text-black dark:border-white/20 dark:hover:bg-white/10 dark:text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full transition-colors cursor-pointer whitespace-nowrap"
                       >
-                        <FileText className="w-3.5 h-3.5 text-[#c85212] dark:text-[#e8702a]" aria-hidden="true" />
+                        <FileText className="w-4 h-4 text-[#c85212] dark:text-[#e8702a] shrink-0" aria-hidden="true" />
                         <span>নমুনা নোট ও সিলেবাস</span>
                       </button>
+                      <a
+                        href={buildWhatsAppUrl(
+                          `আসসালামু আলাইকুম আলাউদ্দিন স্যার, "${track.title}" (${track.fee}, শুরু: ${track.startDate}) ব্যাচের আসন সম্পর্কে জানতে চাই।`,
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex-1 min-w-fit inline-flex items-center justify-center gap-2 border border-black/20 hover:bg-black/5 text-black dark:border-white/20 dark:hover:bg-white/10 dark:text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full transition-colors whitespace-nowrap"
+                      >
+                        <MessageCircle className="w-4 h-4 text-[#c85212] dark:text-[#e8702a] shrink-0" aria-hidden="true" />
+                        <span>হোয়াটসঅ্যাপে জিজ্ঞাসা করুন</span>
+                      </a>
                     </div>
-                    <a
-                      href={buildWhatsAppUrl(
-                        `আসসালামু আলাইকুম আলাউদ্দিন স্যার, "${track.title}" (${track.fee}, শুরু: ${track.startDate}) ব্যাচের আসন সম্পর্কে জানতে চাই।`,
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-xs text-black/65 hover:text-black decoration-black/30 dark:text-white/65 dark:hover:text-white underline underline-offset-4 dark:decoration-white/30 transition-colors whitespace-nowrap shrink-0"
-                    >
-                      হোয়াটসঅ্যাপে জিজ্ঞাসা করুন
-                    </a>
                   </div>
                 </article>
               ))}
