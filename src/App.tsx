@@ -21,6 +21,7 @@ import {LevelQuizSection} from './components/LevelQuizSection';
 import {SampleNotesModal} from './components/SampleNotesModal';
 import {AdminPanelModal} from './components/AdminPanelModal';
 import {ThemeToggleSwitch} from './components/ThemeToggleSwitch';
+import heroRevealImage from './assets/hero-reveal.png';
 import {
   buildWhatsAppUrl,
   type CourseTrack,
@@ -42,7 +43,7 @@ import {
 const BG_IMAGE_1 =
   'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260609_195923_b0ba8ace-1d1d-4f2c-9a28-1ab84b330680.png&w=1280&q=85';
 
-const BG_IMAGE_2 = '/assets/aistudio/image_3f573978.png';
+const BG_IMAGE_2 = heroRevealImage;
 
 const NAV_ITEMS = [
   {label: 'কোর্স', href: '#courses'},
