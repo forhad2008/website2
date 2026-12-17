@@ -131,12 +131,19 @@ export function LevelQuizSection({onRecommendEnroll}: LevelQuizSectionProps) {
     recommendation.levelLabel
   })। আমার জন্য "${recommendation.courseTitle}" বা উপযুক্ত ব্যাচ সম্পর্কে জানতে চাই।`;
 
+  const handleStartFromIntro = () => {
+    handleStartQuiz();
+    window.setTimeout(() => {
+      document.getElementById('quiz-card')?.scrollIntoView({behavior: 'smooth', block: 'start'});
+    }, 50);
+  };
+
   return (
     <section
       id="quiz"
-      className="border-t border-black/10 dark:border-white/10 py-20 sm:py-28 px-5 sm:px-10 md:px-14"
+      className="scroll-mt-20 border-t border-black/10 dark:border-white/10 py-16 sm:py-28 px-5 sm:px-10 md:px-14"
     >
-      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
         <div className="lg:col-span-5">
           <p className="text-sm text-[#c85212] dark:text-[#e8702a] font-medium tabular-nums">
             03. ফ্রি লেভেল যাচাই কুইজ
@@ -152,7 +159,20 @@ export function LevelQuizSection({onRecommendEnroll}: LevelQuizSectionProps) {
             ভর্তির আগে নিজের গ্রামার ও ব্যবহারিক ইংরেজির বর্তমান অবস্থান দেখে নিন। ১৫টি প্রশ্নের উত্তর নির্ধারিত ৫ মিনিটের মধ্যে জমা দিলে তাৎক্ষণিক ব্যাখ্যা ও উপযুক্ত কোর্সের পরামর্শ পাবেন।
           </p>
 
-          <div className="mt-8 border-t border-black/10 dark:border-white/10 pt-6 space-y-3 text-xs sm:text-sm text-black/65 dark:text-white/65">
+          {!hasStarted && (
+            <div className="mt-6 lg:hidden">
+              <button
+                type="button"
+                onClick={handleStartFromIntro}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#e8702a] hover:bg-[#d2611f] text-white text-sm font-medium px-7 py-3 rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <Play className="w-4 h-4 fill-current" aria-hidden="true" />
+                <span>কুইজ শুরু করুন</span>
+              </button>
+            </div>
+          )}
+
+          <div className="mt-6 sm:mt-8 border-t border-black/10 dark:border-white/10 pt-5 sm:pt-6 space-y-2.5 text-xs sm:text-sm text-black/65 dark:text-white/65">
             <p className="tabular-nums">
               মোট প্রশ্ন: {totalQuestions}টি · নির্ধারিত সময়: ০৫:০০ মিনিট
             </p>
@@ -162,10 +182,13 @@ export function LevelQuizSection({onRecommendEnroll}: LevelQuizSectionProps) {
           </div>
         </div>
 
-        <div className="lg:col-span-7 rounded-2xl border border-black/15 bg-neutral-50 dark:border-white/15 dark:bg-white/[0.03] p-6 sm:p-9 transition-colors">
+        <div
+          id="quiz-card"
+          className="scroll-mt-24 lg:col-span-7 rounded-2xl border border-black/15 bg-neutral-50 dark:border-white/15 dark:bg-white/[0.03] p-5 sm:p-9 transition-colors"
+        >
           {!hasStarted ? (
-            <div className="space-y-6">
-              <div className="flex items-center justify-between gap-4 pb-5 border-b border-black/10 dark:border-white/10 text-xs text-black/60 dark:text-white/60">
+            <div className="space-y-4 sm:space-y-6">
+              <div className="flex items-center justify-between gap-4 pb-3.5 sm:pb-5 border-b border-black/10 dark:border-white/10 text-xs text-black/60 dark:text-white/60">
                 <span>লেভেল এসেসমেন্ট নির্দেশিকা</span>
                 <span className="inline-flex items-center gap-1.5 font-medium text-black dark:text-white tabular-nums">
                   <Clock className="w-3.5 h-3.5 text-[#c85212] dark:text-[#e8702a]" aria-hidden="true" />
@@ -174,31 +197,31 @@ export function LevelQuizSection({onRecommendEnroll}: LevelQuizSectionProps) {
               </div>
 
               <div>
-                <h3 className="text-2xl font-medium text-black dark:text-white">
+                <h3 className="text-xl sm:text-2xl font-medium text-black dark:text-white">
                   ১৫টি প্রশ্নের সময়নিয়ন্ত্রিত কুইজ
                 </h3>
-                <p className="mt-2 text-sm text-black/75 dark:text-white/75 leading-relaxed">
+                <p className="mt-2 text-xs sm:text-sm text-black/75 dark:text-white/75 leading-relaxed">
                   নিচের &ldquo;কুইজ শুরু করুন&rdquo; বাটনে ক্লিক করার সাথে সাথে ৫ মিনিটের কাউন্টডাউন শুরু হবে। সময় শেষ হওয়ার আগেই সবগুলো প্রশ্নের উত্তর দিয়ে জমা দিন।
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 border-y border-black/10 dark:border-white/10 py-4 text-xs">
+              <div className="grid grid-cols-3 gap-2.5 sm:gap-4 border-y border-black/10 dark:border-white/10 py-3 sm:py-4 text-xs">
                 <div>
                   <p className="text-black/50 dark:text-white/50">প্রশ্ন সংখ্যা</p>
-                  <p className="mt-1 text-sm font-medium text-black dark:text-white tabular-nums">
+                  <p className="mt-1 text-xs sm:text-sm font-medium text-black dark:text-white tabular-nums">
                     {totalQuestions}টি MCQ
                   </p>
                 </div>
                 <div>
                   <p className="text-black/50 dark:text-white/50">মোট সময়</p>
-                  <p className="mt-1 text-sm font-medium text-[#c85212] dark:text-[#e8702a] tabular-nums">
+                  <p className="mt-1 text-xs sm:text-sm font-medium text-[#c85212] dark:text-[#e8702a] tabular-nums">
                     ০৫:০০ মিনিট
                   </p>
                 </div>
                 <div>
                   <p className="text-black/50 dark:text-white/50">সময় শেষ হলে</p>
-                  <p className="mt-1 text-sm font-medium text-black dark:text-white">
-                    পুনরায় শুরু করতে হবে
+                  <p className="mt-1 text-xs sm:text-sm font-medium text-black dark:text-white leading-snug">
+                    পুনরায় শুরু
                   </p>
                 </div>
               </div>
@@ -206,7 +229,7 @@ export function LevelQuizSection({onRecommendEnroll}: LevelQuizSectionProps) {
               <button
                 type="button"
                 onClick={handleStartQuiz}
-                className="inline-flex items-center gap-2 bg-[#e8702a] hover:bg-[#d2611f] text-white text-sm font-medium px-7 py-3 rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#e8702a] hover:bg-[#d2611f] text-white text-sm font-medium px-7 py-3 rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Play className="w-4 h-4 fill-current" aria-hidden="true" />
                 <span>কুইজ শুরু করুন</span>

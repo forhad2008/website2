@@ -448,7 +448,7 @@ export default function App() {
       <main className="bg-white text-black dark:bg-[#0a0a0a] dark:text-white transition-colors duration-300">
         <section
           id="courses"
-          className="border-t border-black/10 dark:border-white/10 py-20 sm:py-28 px-5 sm:px-10 md:px-14"
+          className="scroll-mt-20 border-t border-black/10 dark:border-white/10 py-20 sm:py-28 px-5 sm:px-10 md:px-14"
         >
           <div className="max-w-6xl mx-auto">
             <div className="flex items-center justify-between gap-4 mb-3">
@@ -582,7 +582,7 @@ export default function App() {
 
         <section
           id="results"
-          className="border-t border-black/10 dark:border-white/10 py-20 sm:py-28 px-5 sm:px-10 md:px-14"
+          className="scroll-mt-20 border-t border-black/10 dark:border-white/10 py-20 sm:py-28 px-5 sm:px-10 md:px-14"
         >
           <div className="max-w-6xl mx-auto">
             <p className="text-sm text-[#c85212] dark:text-[#e8702a] font-medium tabular-nums">
@@ -693,7 +693,7 @@ export default function App() {
 
         <section
           id="method"
-          className="border-t border-black/10 dark:border-white/10 py-20 sm:py-28 px-5 sm:px-10 md:px-14"
+          className="scroll-mt-20 border-t border-black/10 dark:border-white/10 py-20 sm:py-28 px-5 sm:px-10 md:px-14"
         >
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             <div className="lg:col-span-6">
@@ -849,11 +849,11 @@ export default function App() {
 
         <section
           id="cumilla"
-          className="border-t border-black/10 dark:border-white/10 py-20 sm:py-28 px-5 sm:px-10 md:px-14"
+          className="scroll-mt-20 border-t border-black/10 dark:border-white/10 py-20 sm:py-28 px-5 sm:px-10 md:px-14"
         >
           <div
             id="contact"
-            className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start"
+            className="scroll-mt-24 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start"
           >
             <div className="lg:col-span-5">
               <p className="text-sm text-[#c85212] dark:text-[#e8702a] font-medium tabular-nums">
@@ -1140,7 +1140,7 @@ export default function App() {
 
         <section
           id="faq"
-          className="border-t border-black/10 dark:border-white/10 py-20 sm:py-24 px-5 sm:px-10 md:px-14"
+          className="scroll-mt-20 border-t border-black/10 dark:border-white/10 py-20 sm:py-24 px-5 sm:px-10 md:px-14"
         >
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
             <div className="lg:col-span-4">
