@@ -15,6 +15,7 @@ const QUIZ_DURATION_SECONDS = 5 * 60;
 
 interface LevelQuizSectionProps {
   onRecommendEnroll: (courseTitle: string) => void;
+  embedded?: boolean;
 }
 
 function formatTimer(seconds: number): string {
@@ -53,7 +54,7 @@ function getRecommendation(score: number): {
   };
 }
 
-export function LevelQuizSection({onRecommendEnroll}: LevelQuizSectionProps) {
+export function LevelQuizSection({onRecommendEnroll, embedded = false}: LevelQuizSectionProps) {
   const [hasStarted, setHasStarted] = useState(false);
   const [isExpired, setIsExpired] = useState(false);
   const [showResults, setShowResults] = useState(false);
@@ -141,23 +142,78 @@ export function LevelQuizSection({onRecommendEnroll}: LevelQuizSectionProps) {
   return (
     <section
       id="quiz"
-      className="scroll-mt-20 border-t border-black/10 dark:border-white/10 py-16 sm:py-28 px-5 sm:px-10 md:px-14"
+      className={
+        embedded
+          ? 'pt-10 sm:pt-12'
+          : 'scroll-mt-20 border-t border-black/10 dark:border-white/10 py-16 sm:py-28 px-5 sm:px-10 md:px-14'
+      }
     >
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
         <div className="lg:col-span-5">
-          <p className="text-sm text-[#c85212] dark:text-[#e8702a] font-medium tabular-nums">
-            03. ফ্রি লেভেল যাচাই কুইজ
-          </p>
-          <h2 className="mt-3 text-3xl sm:text-5xl font-normal tracking-tight text-black dark:text-white leading-tight">
-            ৫ মিনিটে যাচাই করুন আপনার{' '}
-            <span className="font-playfair italic font-normal text-black/85 dark:text-white/90">
-              English
-            </span>{' '}
-            লেভেল
-          </h2>
-          <p className="mt-4 text-sm sm:text-base text-black/70 dark:text-white/70 leading-relaxed">
-            ভর্তির আগে নিজের গ্রামার ও ব্যবহারিক ইংরেজির বর্তমান অবস্থান দেখে নিন। ১৫টি প্রশ্নের উত্তর নির্ধারিত ৫ মিনিটের মধ্যে জমা দিলে তাৎক্ষণিক ব্যাখ্যা ও উপযুক্ত কোর্সের পরামর্শ পাবেন।
-          </p>
+          {embedded ? (
+            <div className="space-y-6">
+              <div>
+                <p className="text-xs font-medium text-[#c85212] dark:text-[#e8702a]">
+                  স্কোর ও লেভেল নির্দেশিকা
+                </p>
+                <h2 className="mt-2 text-2xl font-medium text-black dark:text-white">
+                  আপনার ফলাফল অনুযায়ী ব্যাচ
+                </h2>
+              </div>
+
+              <div className="divide-y divide-black/10 border-y border-black/10 dark:divide-white/10 dark:border-white/10 text-sm">
+                <div className="py-4">
+                  <p className="text-xs font-medium text-[#c85212] dark:text-[#e8702a] tabular-nums">
+                    ০ – ৫ সঠিক · Foundation
+                  </p>
+                  <p className="mt-1 font-medium text-black dark:text-white">
+                    Spoken English &amp; Fluency
+                  </p>
+                  <p className="mt-1 text-xs text-black/65 dark:text-white/65 leading-relaxed">
+                    বেসিক গ্রামার, বাক্য গঠন ও কথা বলার জড়তা কাটানোর জন্য আদর্শ।
+                  </p>
+                </div>
+                <div className="py-4">
+                  <p className="text-xs font-medium text-[#c85212] dark:text-[#e8702a] tabular-nums">
+                    ৬ – ১০ সঠিক · Intermediate
+                  </p>
+                  <p className="mt-1 font-medium text-black dark:text-white">
+                    HSC &amp; Academic Grammar
+                  </p>
+                  <p className="mt-1 text-xs text-black/65 dark:text-white/65 leading-relaxed">
+                    বোর্ড ও ভর্তি পরীক্ষার নির্ভুল গ্রামার এবং ফ্রি-হ্যান্ড রাইটিং উন্নতির জন্য।
+                  </p>
+                </div>
+                <div className="py-4">
+                  <p className="text-xs font-medium text-[#c85212] dark:text-[#e8702a] tabular-nums">
+                    ১১ – ১৫ সঠিক · Advanced
+                  </p>
+                  <p className="mt-1 font-medium text-black dark:text-white">
+                    IELTS Intensive Track
+                  </p>
+                  <p className="mt-1 text-xs text-black/65 dark:text-white/65 leading-relaxed">
+                    উচ্চতর ব্যান্ড স্কোর ও বিশ্ববিদ্যালয় ভর্তির চূড়ান্ত প্রস্তুতির জন্য।
+                  </p>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <>
+              <p className="text-sm text-[#c85212] dark:text-[#e8702a] font-medium tabular-nums">
+                03. ফ্রি লেভেল যাচাই কুইজ
+              </p>
+              <h2 className="mt-3 text-3xl sm:text-5xl font-normal tracking-tight text-black dark:text-white leading-tight">
+                ৫ মিনিটে যাচাই করুন আপনার{' '}
+                <span className="font-playfair italic font-normal text-black/85 dark:text-white/90">
+                  English
+                </span>{' '}
+                লেভেল
+              </h2>
+              <p className="mt-4 text-sm sm:text-base text-black/70 dark:text-white/70 leading-relaxed">
+                ভর্তির আগে নিজের গ্রামার ও ব্যবহারিক ইংরেজির বর্তমান অবস্থান দেখে নিন। ১৫টি প্রশ্নের উত্তর নির্ধারিত ৫ মিনিটের মধ্যে জমা দিলে তাৎক্ষণিক ব্যাখ্যা ও উপযুক্ত কোর্সের পরামর্শ পাবেন।
+              </p>
+            </>
+          )}
 
           {!hasStarted && (
             <div className="mt-6 lg:hidden">
